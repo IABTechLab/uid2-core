@@ -66,7 +66,7 @@ public class AttestationTokenServiceTest {
         final ICertificateProvider certStore = new InMemoryAWSCertificateStore();
 
         AttestationService attestationService = new AttestationService()
-            .with(protocol, new NitroCoreAttestationService(certStore, "https://core.local/"));
+            .with(protocol, new NitroCoreAttestationService(certStore, "https://core.local/", null));
 
         // -- id check - disabled because certs in attestation request can expire. TODO: fix it
         /*attestationService.attest(protocol, nitroAttestationRequest, nitroPublicKey, ar -> {
@@ -115,7 +115,7 @@ public class AttestationTokenServiceTest {
         }
 
         AttestationService badCertAttestationService = new AttestationService()
-                .with(protocol, new NitroCoreAttestationService(new BadCertStore(), "https://core.local/"));
+                .with(protocol, new NitroCoreAttestationService(new BadCertStore(), "https://core.local/", null));
         badCertAttestationService.attest(protocol, nitroAttestationRequest, "", ar -> {
             assertTrue(ar.succeeded());
             AttestationResult result = ar.result();
