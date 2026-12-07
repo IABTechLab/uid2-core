@@ -33,3 +33,7 @@ CVE-2026-40984 exp:2027-01-13
 # CVE-2026-102554 — guava (HIGH). Not vulnerable.
 # See: UID2-8213
 CVE-2026-102554 exp:2027-04-28
+
+# CVE-2026-140044 — busybox (HIGH). Not vulnerable.
+# See: UID2-8492
+CVE-2026-140044
